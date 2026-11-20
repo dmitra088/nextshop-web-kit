@@ -1,20 +1,13 @@
-import { resolveTaxonomy, type ResolvedTaxonomy } from "./taxonomy.js";
+import type { Colour, Product as LiveProduct } from "./product.js";
 
-export type Colour = { name: string; hex: string };
+// The helpers live in the data-free commerce/product; they're re-exported here so existing imports keep working.
+export { discountPercent, productTaxonomy, shortName, type Colour } from "./product.js";
 
-export type Product = {
-  id: string;
-  name: string;
-  brand: string;
-  price: number;
-  /** Original price when the product is on sale. */
-  compareAt?: number;
-  rating: number;
-  reviews: number;
-  /** Taxonomy slugs: [department, category, subcategory?]. */
-  path: string[];
-  colours?: Colour[];
-};
+/**
+ * A mock catalog product: the domain Product without status and stock, which only catalog-service knows. The mock
+ * stays for the cart, wishlist, orders and admin, which are still on demo data; the catalog pages read the API.
+ */
+export type Product = Omit<LiveProduct, "status" | "stock">;
 
 const BLACK: Colour = { name: "Matte black", hex: "#171717" };
 const SAND: Colour = { name: "Sand", hex: "#c9c5bd" };
@@ -141,14 +134,5 @@ export function departmentOfPath(pathname: string): string | undefined {
 /** Every product under a taxonomy node, e.g. ["electronics", "audio"]. */
 export const productsUnder = (slugs: string[]) =>
   products.filter((product) => slugs.every((slug, i) => product.path[i] === slug));
-
-/** Breadcrumbs follow taxonomy, not history: the same trail whether the shopper came from search or browse. */
-export const productTaxonomy = (product: Product) => resolveTaxonomy(product.path) as ResolvedTaxonomy;
-
-/** "Studio Over-Ear Monitor, matte black" → "Studio Over-Ear Monitor" */
-export const shortName = (product: Product) => product.name.split(",")[0];
-
-export const discountPercent = (product: Product) =>
-  product.compareAt ? Math.round((1 - product.price / product.compareAt) * 100) : 0;
 
 export const deals = products.filter((product) => product.compareAt);

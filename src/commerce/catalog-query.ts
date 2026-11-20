@@ -43,7 +43,9 @@ export function parseCatalogQuery(params: SearchParams): CatalogQuery {
     max: positive(params.max),
     rating: positive(params.rating),
     deals: first(params.deals) === "1",
-    sort: sort && sort in SORTS ? (sort as SortKey) : "relevance",
+    // Own keys only: `in` also matches what SORTS inherits (constructor, toString, __proto__), which catalog-service
+    // answers with a 400. The API-only "reviews" isn't a key either, so a URL can't ask for it.
+    sort: sort && Object.hasOwn(SORTS, sort) ? (sort as SortKey) : "relevance",
     // At least 1: "?page=0.5" is positive but floors to 0, which would slice an empty page.
     page: Math.max(1, Math.floor(positive(params.page) ?? 1)),
   };

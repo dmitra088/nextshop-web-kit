@@ -35,6 +35,10 @@
       "types": "./dist/next-config.d.ts",
       "default": "./dist/next-config.js"
     },
+    "./api/*": {
+      "types": "./dist/api/*.d.ts",
+      "default": "./dist/api/*.js"
+    },
     "./auth/*": {
       "types": "./dist/auth/*.d.ts",
       "default": "./dist/auth/*.js"

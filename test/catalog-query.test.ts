@@ -64,6 +64,17 @@ describe("parseCatalogQuery", () => {
     expect(query.deals).toBe(false);
   });
 
+  it("ignores a sort that SORTS only inherits, such as constructor, and leaves it out of links", () => {
+    for (const sort of ["constructor", "__proto__", "toString", "hasOwnProperty", "valueOf"]) {
+      expect(parseCatalogQuery({ sort }).sort, sort).toBe("relevance");
+    }
+    expect(toSearchParams(parseCatalogQuery({ q: "lamp", sort: "constructor" })).toString()).toBe("q=lamp");
+  });
+
+  it("ignores sort=reviews, which only the home page asks catalog-service for", () => {
+    expect(parseCatalogQuery({ sort: "reviews" }).sort).toBe("relevance");
+  });
+
   it("never yields a page below 1", () => {
     expect(parseCatalogQuery({ page: "0.5" }).page).toBe(1);
     expect(parseCatalogQuery({ page: "2.9" }).page).toBe(2);

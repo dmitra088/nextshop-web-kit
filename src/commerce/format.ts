@@ -32,3 +32,9 @@ export function addDays(date: Date, days: number) {
 }
 
 export const roundMoney = (amount: number) => Math.round(amount * 100) / 100;
+
+/** Services send integer cents (`priceCents`); web-kit's domain types carry dollars, so formatPrice works unchanged. */
+export const fromCents = (cents: number) => cents / 100;
+
+/** A dollar input (the catalog's min and max URL filters) as the integer cents a service expects. */
+export const toCents = (amount: number) => Math.round(amount * 100);
