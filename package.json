@@ -1,6 +1,6 @@
 {
   "name": "@dmitra088/nextshop-web-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "NextShop shared UI, mock commerce data, zone routing and auth helpers for the Next.js zones.",
   "type": "module",
   "license": "UNLICENSED",
