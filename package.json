@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "description": "NextShop shared UI, mock commerce data, zone routing and auth helpers for the Next.js zones.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/dmitra088/nextshop-web-kit.git"

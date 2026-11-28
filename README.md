@@ -1,5 +1,12 @@
 # nextshop-web-kit
 
+[![CI](https://github.com/dmitra088/nextshop-web-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/dmitra088/nextshop-web-kit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+> Part of **[NextShop](https://github.com/dmitra088/nextshop-infra)**: Next.js 16 multi-zone microfrontends with Express 5 + PostgreSQL
+> services. [Live demo](https://140-245-254-0.sslip.io) · [Architecture](https://github.com/dmitra088/nextshop-infra/blob/main/docs/architecture.md) ·
+> [All ten repos](https://github.com/dmitra088/nextshop-infra#repos)
+
 `@dmitra088/nextshop-web-kit` is the code the four NextShop Next.js zones (storefront, checkout, account and admin)
 share. It holds the Tailwind theme, the route table and per-zone Next config and proxy, Better Auth helpers, the
 catalog-service client behind the catalog pages, the mock catalog with its cookie-backed demo stores, and the UI chrome
@@ -169,3 +176,7 @@ The root `npm run dev` builds both kits first and then keeps this one in watch m
 - Dependabot opens grouped updates monthly. `better-auth` and the Next/React set move together, and TypeScript stays
   on 6.
 - `.gitattributes` keeps every file LF.
+
+## License
+
+[MIT](LICENSE) © 2026 Debjoy Mitra
