@@ -148,7 +148,7 @@ cookie under its caps and a 3.8 KB byte budget. They price and fill products fro
 
 ## Local development
 
-In the workspace (`nextshop-infra` with the repos cloned beside it), npm links this package into every zone from
+In the workspace (`nextshop-infra` with the other repos cloned inside it), npm links this package into every zone from
 `packages/web-kit`. That only works while this package's version satisfies each zone's dependency, which is why the
 version is only bumped in a release commit.
 
