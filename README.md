@@ -5,7 +5,7 @@
 
 > Part of **[NextShop](https://github.com/dmitra088/nextshop-infra)**: Next.js 16 multi-zone microfrontends with Express 5 + PostgreSQL
 > services. [Live demo](https://140-245-254-0.sslip.io) · [Architecture](https://github.com/dmitra088/nextshop-infra/blob/main/docs/architecture.md) ·
-> [All ten repos](https://github.com/dmitra088/nextshop-infra#repos)
+> [All eleven repos](https://github.com/dmitra088/nextshop-infra#repos)
 
 `@dmitra088/nextshop-web-kit` is the code the four NextShop Next.js zones (storefront, checkout, account and admin)
 share. It holds the Tailwind theme, the route table and per-zone Next config and proxy, Better Auth helpers, the
